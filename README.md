@@ -58,7 +58,7 @@ Click any of the alerts to see its exact location in your code and to get the de
 
 ## Getting started
 
-This action uses 42Crunch API Security Audit service. Before using the action, you will need to have an account on the 42Crunch platform. If you are not a 42Crunch customer, you can request a free account from this page: https://42crunch.com/get-started/.
+This action uses 42Crunch API Security Audit service. Before using the action, you will need to have an account on the 42Crunch platform.
 
 Then, follow the steps described in the [documentation](https://docs.42crunch.com/latest/content/tasks/integrate_github_actions.htm) to create an API token for the action to authenticate to 42Crunch Platform, and save it as a secret in GitHub.
 
@@ -137,6 +137,10 @@ Converts the audit raw JSON format to SARIF and save the results into the specif
 ### `audit-timeout`
 
 Sets the maximum timeout (in seconds) for the audit report. The task will fail if the result isn't ready within that interval. Default: `600`
+
+### `disable-log-redaction`
+
+If set to `true`, secrets such as tokens and credentials are not redacted in the logs. Use for troubleshooting only. Default: `false`
 
 ## Prerequisites
 
