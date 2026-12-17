@@ -153,6 +153,8 @@ function checkPath(rootDir: string, path: string, extention: string = "") {
     const auditTimeout = getInputNumber("audit-timeout");
     const needSarif = uploadToCodeScanning !== "false" || !!sarifReport;
     const enableGraphql = core.getInput("enable-graphql") === "true";
+    const disableLogRedaction =
+      core.getInput("disable-log-redaction") === "true";
 
     const reference = getReference();
     if (!reference) {
@@ -175,6 +177,9 @@ function checkPath(rootDir: string, path: string, extention: string = "") {
     }
     if (ignoreFailures) {
       core.info("Ignoring security audit failures");
+    }
+    if (disableLogRedaction) {
+      core.info("Log redaction is disabled");
     }
 
     const rootDir = resolve(process.cwd(), rootDirectory || ".");
@@ -200,6 +205,7 @@ function checkPath(rootDir: string, path: string, extention: string = "") {
       skipLocalChecks,
       assessmentMaxWaitTime: auditTimeout ? auditTimeout * 1000 : undefined,
       enableGraphql,
+      disableLogRedaction,
     });
 
     if (needSarif) {
