@@ -18,8 +18,10 @@
     "@octokit/core": "^7.0.8",
     "@types/turndown": "^5.0.1",
     "@xliic/cicd-core-node": "^8.1.0",
+    "global-agent": "^4.1.10",
     "got": "^14.6.6",
-    "turndown": "^7.2.4"
+    "turndown": "^7.2.4",
+    "undici": "^6.29.2"
   },
   "devDependencies": {
     "@types/node": "^24.1.0",

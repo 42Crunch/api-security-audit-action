@@ -9,6 +9,7 @@ import * as url from "url";
 import zlib from "zlib";
 
 import { Sarif } from "./sarif.mjs";
+import { getProxyFetch } from "./proxy.mjs";
 
 export function getRequiredInput(name: string): string {
   return core.getInput(name, { required: true });
@@ -41,7 +42,11 @@ export function getRef(): string {
 }
 
 export async function uploadSarif(sarif: Sarif) {
-  const octokit = new Octokit({ auth: getRequiredInput("github-token") });
+  const proxyFetch = getProxyFetch();
+  const octokit = new Octokit({
+    auth: getRequiredInput("github-token"),
+    ...(proxyFetch ? { request: { fetch: proxyFetch } } : {}),
+  });
 
   const [owner, repo] = getRequiredEnvParam("GITHUB_REPOSITORY").split("/");
   const ref = getRef();

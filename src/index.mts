@@ -8,6 +8,7 @@ import * as core from "@actions/core";
 import { audit } from "@xliic/cicd-core-node";
 import { produceSarif, Sarif } from "./sarif.mjs";
 import { uploadSarif } from "./upload.mjs";
+import { setupProxy } from "./proxy.mjs";
 import { Logger, Reference, SharingType } from "@xliic/cicd-core-node";
 import { existsSync, writeFileSync } from "fs";
 
@@ -171,6 +172,8 @@ function checkPath(rootDir: string, path: string, extention: string = "") {
       },
       undefined,
     );
+
+    setupProxy();
 
     if (ignoreNetworkErrors) {
       core.info("Ignoring network errors");
