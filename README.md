@@ -138,9 +138,26 @@ Converts the audit raw JSON format to SARIF and save the results into the specif
 
 Sets the maximum timeout (in seconds) for the audit report. The task will fail if the result isn't ready within that interval. Default: `600`
 
+### `enable-graphql`
+
+If set to `true`, the action audits GraphQL APIs in addition to REST APIs. If set to `false`, only REST APIs are audited. Default: `false`
+
 ### `disable-log-redaction`
 
 If set to `true`, secrets such as tokens and credentials are not redacted in the logs. Use for troubleshooting only. Default: `false`
+
+## Proxy configuration
+
+If your runner can only reach the internet through an HTTP proxy, set the `HTTP_PROXY` and/or `HTTPS_PROXY` environment variables on the step (or on the job or workflow). The proxy is used both for connections to 42Crunch Platform and for uploading results to GitHub Code Scanning.
+
+```yaml
+- name: 42crunch-static-api-testing
+  uses: 42Crunch/api-security-audit-action@v4
+  env:
+    HTTPS_PROXY: http://proxy.example.com:3128
+  with:
+    api-token: ${{ secrets.API_TOKEN }}
+```
 
 ## Prerequisites
 

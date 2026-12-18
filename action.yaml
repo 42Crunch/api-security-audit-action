@@ -30,7 +30,7 @@ inputs:
     required: false
     default: "false"
   ignore-failures:
-    description: "If set to 'true', disables all local failure conditions (like minimum score) and fails execution only if the criteria defined in SQGs are not met."
+    description: "If set to 'true', forces to complete execution successfully even if the failures conditions (like min-score or SQG criteria) you have set are met."
     required: false
     default: "false"
   root-directory:
@@ -50,7 +50,7 @@ inputs:
     required: false
     default: "false"
   skip-local-checks:
-    description: "If set to 'true', forces to complete execution successfully even if the failures conditions (like min-score or SQG criteria) you have set are met."
+    description: "If set to 'true', disables all local failure conditions (like minimum score) and fails execution only if the criteria defined in SQGs are not met."
     required: false
     default: "false"
   sarif-report:
