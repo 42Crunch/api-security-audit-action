@@ -1,9 +1,9 @@
-FROM 24-alpine3.23 AS builder
+FROM node:24-alpine3.23 AS builder
 COPY . /build
 WORKDIR /build
 RUN npm ci && npm run build && npm prune --production
 
-FROM 24-alpine3.23
+FROM node:24-alpine3.23
 ENV NODE_ENV=production
 RUN apk add --no-cache tini
 
